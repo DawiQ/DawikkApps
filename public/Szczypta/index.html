@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Szczypta – domowa książka kucharska</title>
+    <meta name="description" content="Szczypta – domowa książka kucharska offline: przeliczanie porcji i form do pieczenia, tryb gotowania, eksport do PDF i kopia zapasowa. Bez konta, bez reklam, bez zbierania danych.">
+    <meta name="theme-color" content="#2E6B4E">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <style>
+        :root {
+            --bg: #f7f3ea;
+            --surface: #fffdf8;
+            --surface2: #f0e9dc;
+            --line: #e4dccd;
+            --line2: #d6cbb7;
+            --text: #2b2118;
+            --muted: #5e5246;
+            --accent: #2e6b4e;
+            --accent-soft: #cfe3d7;
+            --warm: #b4532a;
+            --grain: #e9a23b;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #141716;
+                --surface: #1c201e;
+                --surface2: #242a27;
+                --line: #2e3532;
+                --line2: #3a433f;
+                --text: #eef0ec;
+                --muted: #b3bab5;
+                --accent: #7fc4a0;
+                --accent-soft: #24453a;
+                --warm: #f0a77f;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(900px 500px at 50% -10%, rgba(46, 107, 78, 0.16), transparent 70%), var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px 60px; }
+        header { padding: 40px 0 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+        .back { display: inline-block; font-size: 0.88rem; color: var(--muted); text-decoration: none; margin-bottom: 22px; }
+        .back:hover { color: var(--accent); }
+        h1 { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 6px; }
+        .app-name { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+        .effective { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+        h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; margin: 42px 0 12px; padding-left: 14px; border-left: 3px solid var(--accent); }
+        h3 { font-size: 1.05rem; font-weight: 700; margin: 24px 0 8px; color: var(--text); }
+        p { color: var(--muted); margin-bottom: 14px; }
+        strong { color: var(--text); font-weight: 600; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul, ol { margin: 0 0 18px 22px; color: var(--muted); }
+        li { margin-bottom: 9px; padding-left: 6px; }
+        .callout { background: var(--accent-soft); border: 1px solid var(--line2); border-radius: 14px; padding: 22px; margin: 26px 0; }
+        .callout p { color: var(--text); }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout h3 { margin-top: 0; color: var(--accent); }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0 22px; font-size: 0.94rem; }
+        th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { color: var(--text); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        td { color: var(--muted); }
+        td:first-child { color: var(--text); font-weight: 500; width: 32%; }
+        .table-wrap { overflow-x: auto; }
+        code { font-family: var(--mono); font-size: 0.86em; color: var(--accent); background: var(--surface2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; word-break: break-word; }
+        .contact { background: var(--surface); border: 1px solid var(--line2); border-radius: 14px; padding: 26px; margin: 34px 0 0; text-align: center; }
+        .contact h2 { border: none; padding: 0; margin: 0 0 10px; }
+        .contact p:last-child { margin-bottom: 0; }
+        footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 26px; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 14px; }
+        .footer-note { color: var(--muted); font-size: 0.85rem; }
+        @media (max-width: 640px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.2rem; }
+            td:first-child { width: 38%; }
+        }
+
+        .hero { text-align: center; padding: 56px 0 34px; border-bottom: 1px solid var(--line); }
+        .hero img { border-radius: 22px; margin-bottom: 18px; box-shadow: 0 10px 30px rgba(43, 33, 24, 0.25); }
+        .badge { display: inline-block; font-family: var(--mono); font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); border: 1px solid var(--line2); border-radius: 999px; padding: 4px 14px; margin-bottom: 18px; }
+        .hero h1 { font-size: 3rem; margin-bottom: 10px; }
+        .lead { font-size: 1.12rem; max-width: 600px; margin: 0 auto; }
+        .scale { display: flex; flex-direction: column; align-items: center; gap: 6px; margin: 26px 0 0; font-family: var(--mono); font-size: 0.92rem; }
+        .scale span { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 6px 12px; color: var(--text); }
+        .scale .arrow { background: none; border: none; color: var(--warm); }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 28px 0; }
+        .tile { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 20px; }
+        .tile h3 { margin: 0 0 6px; }
+        .tile p { margin: 0; font-size: 0.95rem; }
+        .store-note { text-align: center; color: var(--muted); margin-top: 10px; }
+        @media (max-width: 640px) { .hero h1 { font-size: 2.3rem; } }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <section class="hero">
+            <img src="icon-512.png" alt="" width="96" height="96">
+            <br>
+            <span class="badge">Dawikk</span>
+            <h1>Szczypta</h1>
+            <p class="lead">Domowa książka kucharska na telefon. Przepisy i zdjęcia zostają u Ciebie – aplikacja działa w pełni offline, bez konta i bez reklam.</p>
+            <div class="scale" aria-hidden="true">
+                <span>3 jajka · 250 g mąki · ½ łyżeczki soli</span>
+                <span class="arrow">×1,5 ↓</span>
+                <span>5 jajek · 375 g mąki · ¾ łyżeczki soli</span>
+            </div>
+        </section>
+
+        <div class="grid">
+            <div class="tile">
+                <h3>Przeliczanie porcji</h3>
+                <p>Zmień liczbę porcji, a ilości przeliczą się same – z rozsądnym zaokrąglaniem: ¾ łyżeczki, 5 jajek zamiast 4,5, 1,2 kg zamiast 1200 g.</p>
+            </div>
+            <div class="tile">
+                <h3>Inna forma do pieczenia</h3>
+                <p>Masz tortownicę 26 cm zamiast 24 cm albo blachę 20×30? Szczypta przeliczy składniki według powierzchni formy.</p>
+            </div>
+            <div class="tile">
+                <h3>Tryb gotowania</h3>
+                <p>Duża czcionka, odhaczanie składników i kroków, minutnik przy kroku. Ekran nie gaśnie, gdy masz ręce w cieście.</p>
+            </div>
+            <div class="tile">
+                <h3>PDF i wydruk</h3>
+                <p>Jeden przepis albo cała domowa książka ze stroną tytułową i spisem treści – każdy przepis na osobnej stronie A4.</p>
+            </div>
+            <div class="tile">
+                <h3>Kopia zapasowa</h3>
+                <p>Jeden plik .zip z przepisami i zdjęciami. Przeniesiesz go na drugi telefon – także między iPhone’em a Androidem – bez dublowania przepisów.</p>
+            </div>
+            <div class="tile">
+                <h3>Porządek w przepisach</h3>
+                <p>Grupy składników („Spód”, „Masa”), kategorie, tagi, ulubione i wyszukiwanie po nazwie lub składniku – także bez polskich znaków.</p>
+            </div>
+        </div>
+
+        <p class="store-note">Bez konta, bez reklam, bez zbierania danych. Działa bez internetu.</p>
+        <p class="store-note">Wkrótce w Google Play i App Store.</p>
+
+        <div class="contact">
+            <h2>Kontakt i pomoc</h2>
+            <p>Pytania, uwagi, problem z aplikacją? Napisz – podaj model telefonu i wersję aplikacji:</p>
+            <p><a href="mailto:dawikk.apps@gmail.com">dawikk.apps@gmail.com</a></p>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="privacyPolicy.html">Polityka prywatności</a>
+                <a href="termsOfUse.html">Regulamin</a>
+            </div>
+            <p class="footer-note">&copy; Dawikk &middot; Szczypta – domowa książka kucharska</p>
+        </footer>
+    </div>
+</body>
+</html>
