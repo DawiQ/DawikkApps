@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy – Patty Pace</title>
+    <meta name="description" content="Patty Pace privacy policy. No account, no server, no ads or analytics: runs, routes and settings stay on your phone. Only map tiles are downloaded from the internet.">
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#0F1115" media="(prefers-color-scheme: dark)">
+    <link rel="icon" href="../icon-512.png">
+    <link rel="alternate" hreflang="pl" href="https://dawikk-apps.vercel.app/PattyPace/privacyPolicy.html">
+    <link rel="alternate" hreflang="en" href="https://dawikk-apps.vercel.app/PattyPace/en/privacyPolicy.html">
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+    <div class="container">
+        <nav class="topbar">
+            <a href="./">&larr; Patty Pace</a>
+            <span class="lang"><a href="../privacyPolicy.html" hreflang="pl">PL</a><a href="privacyPolicy.html" hreflang="en" aria-current="true">EN</a></span>
+        </nav>
+
+        <header>
+            <p class="app-name">Patty Pace – running tracker</p>
+            <h1>Privacy Policy</h1>
+            <p class="effective"><strong>Effective date:</strong> 5 December 2026</p>
+        </header>
+
+        <div class="callout">
+            <h3>In short</h3>
+            <p>Patty Pace (“the App”) is made by <strong>Dawikk</strong> (“we”, “the Provider”). The App has <strong>no user account, no server of ours, no analytics and no ads</strong>. Your runs, routes, records and settings are stored <strong>only on your phone</strong>. We have no access to them and never see them.</p>
+            <p>The App connects to the internet for one purpose only: to download <strong>map tiles</strong> from OpenFreeMap (section 3). Your route and location are never sent anywhere.</p>
+        </div>
+
+        <h2>1. Data stored on your device</h2>
+        <p>Everything below lives in the App's private storage on your phone. We do not send this data anywhere.</p>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Data</th><th>Why</th></tr></thead>
+                <tbody>
+                    <tr><td>Runs</td><td>Date and time, elapsed and moving time, distance, pace, ascent, steps and cadence, the run's name and a simplified route shape for the thumbnail.</td></tr>
+                    <tr><td>Route points</td><td>Saved about once per second <strong>only while a run is being recorded</strong>: time, latitude and longitude, altitude, accuracy and speed from GPS. We compute distance, splits, pace and the route map from them.</td></tr>
+                    <tr><td>Pauses, laps, splits</td><td>Start and end of pauses (manual and automatic), laps you mark, and the times of each kilometer or mile.</td></tr>
+                    <tr><td>Personal records</td><td>Best times for 1 km, 5 km, 10 km, half and full marathon, with the run in which they were set.</td></tr>
+                    <tr><td>Steps</td><td>The phone's step count, saved every few seconds while recording – for cadence.</td></tr>
+                    <tr><td>Settings</td><td>Units, theme, language, auto-pause, voice cues and their interval, the main value on the run screen, weekly goal, map style, keep-screen-on and onboarding progress.</td></tr>
+                    <tr><td>GPS diagnostics tests</td><td>Only if you start a test in Settings yourself: the test's GPS points, steps and barometer readings. Barometer readings are kept in memory only, until the App is closed.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>You don't need to provide any personal data to use the App. Keep in mind, though, that run routes show places you visit – which is why they stay only on your phone.</p>
+
+        <h2>2. Location</h2>
+        <ul>
+            <li>Location is used <strong>only to record a run you start</strong>, and to show your position and GPS signal on the start screen while the App is open.</li>
+            <li>On Android, recording with the screen off runs as a <strong>foreground service with a visible notification</strong> – you always see that location is in use while recording. The App does not request background location permission.</li>
+            <li>On iPhone we ask for “While Using the App” access and, at your first run, optionally for “Always”, so that recording stays reliable with the screen locked. Even then, location is used only while a run is being recorded.</li>
+            <li>When the run ends, the App stops receiving location. Your location never leaves the phone.</li>
+        </ul>
+
+        <h2>3. Maps (OpenFreeMap)</h2>
+        <p>Maps in the App are tiles downloaded from <strong>OpenFreeMap</strong> servers (<a href="https://openfreemap.org" rel="noopener">openfreemap.org</a>), based on OpenStreetMap data. As with any internet connection, the map server sees your phone's <strong>IP address</strong> and the <strong>map area</strong> being downloaded (for example the area around your route), plus basic technical request data. The App sends no identifiers, run data or route points to OpenFreeMap. OpenFreeMap is an independent provider and handles requests under its own terms.</p>
+        <p>Map data &copy; OpenMapTiles &copy; OpenStreetMap contributors.</p>
+
+        <h2>4. Motion sensors</h2>
+        <p>While recording, the App uses the phone's <strong>step counter</strong> (Android: “Physical activity”, iPhone: “Motion &amp; Fitness”) to count steps and cadence. The barometer is used only in the optional GPS diagnostics test. Sensor data stays on the phone.</p>
+
+        <h2>5. Voice cues</h2>
+        <p>Voice cues (distance, time, pace) are composed in the App and read out by the phone's <strong>system text-to-speech</strong>. We use no external voice service. Whether the speech engine itself works offline depends on your phone's settings and speech engine.</p>
+
+        <h2>6. Sharing and export</h2>
+        <p>The GPX file of a run and the “run card” image are created on the phone and handed to the system share sheet. You decide where they go – they never pass through a server of ours. A GPX file contains the full route (points with time and position), and the run card shows the route shape and your result; share them consciously.</p>
+
+        <h2>7. Permissions and why</h2>
+        <div class="table-wrap">
+            <table>
+                <thead><tr><th>Permission</th><th>Why</th></tr></thead>
+                <tbody>
+                    <tr><td>Location<br><code>ACCESS_FINE_LOCATION</code>, <code>ACCESS_COARSE_LOCATION</code> · iOS: “While Using” / “Always”</td><td>Recording the route of a run and showing your position (section 2).</td></tr>
+                    <tr><td>Foreground service<br><code>FOREGROUND_SERVICE</code>, <code>FOREGROUND_SERVICE_LOCATION</code></td><td>Recording with the screen off, with a visible notification.</td></tr>
+                    <tr><td>Notifications<br><code>POST_NOTIFICATIONS</code></td><td>The “recording a run” notification while recording. No ads, no push notifications.</td></tr>
+                    <tr><td>Physical activity<br><code>ACTIVITY_RECOGNITION</code> · iOS: “Motion &amp; Fitness”</td><td>Step counter and cadence during a run.</td></tr>
+                    <tr><td>Internet<br><code>INTERNET</code></td><td>Only downloading map tiles (section 3).</td></tr>
+                    <tr><td>Vibration<br><code>VIBRATE</code></td><td>Haptic confirmations, e.g. when holding the Stop button.</td></tr>
+                    <tr><td>Run at startup<br><code>RECEIVE_BOOT_COMPLETED</code></td><td>Required by the system background-task mechanism that recording uses. The App never starts a recording by itself.</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <p>Background location on Android, camera, photos, microphone, contacts, files and the advertising ID are <strong>not used</strong>.</p>
+
+        <h2>8. What we don't do</h2>
+        <ul>
+            <li>We don't run accounts and have no server with your data.</li>
+            <li>We use no analytics, ads, tracking tools or crash reporting to third-party services.</li>
+            <li>We don't sell or share your data with anyone.</li>
+            <li>We don't use AI to analyze your data.</li>
+        </ul>
+
+        <h2>9. Retention and deletion</h2>
+        <ul>
+            <li>You keep data in the App as long as you want. You can discard a run right on the summary screen, and delete GPS diagnostics tests in Settings. <strong>Uninstalling the App deletes all of its data from the phone.</strong></li>
+            <li>If system backup (Google or iCloud) is turned on, a copy of the App's data may be stored in your Google or Apple account – a system mechanism controlled by your phone's settings.</li>
+        </ul>
+
+        <h2>10. Children</h2>
+        <p>The App is not directed at children under 13 and does not knowingly collect data from them. Since the App's data stays on the device, we receive it from no one.</p>
+
+        <h2>11. Security</h2>
+        <p>The App's data lives in its private directory, protected by the operating system and device encryption. Connections to the map servers are encrypted (HTTPS).</p>
+
+        <h2>12. Your rights (GDPR)</h2>
+        <p>You have the right to access, rectify, erase, restrict processing of and port your data, and to object, as well as the right to lodge a complaint with a supervisory authority (in Poland: the President of the Personal Data Protection Office, UODO). Since we process none of your data on any server, the App's data is fully under your control on your phone. If you have questions, write to us.</p>
+
+        <h2>13. Changes to this policy</h2>
+        <p>We announce changes by publishing a new version on this page with a new effective date. If the App were to start transmitting data in any way other than described above – for example for route planning – we will describe it here before such a version reaches the store.</p>
+
+        <div class="contact">
+            <h2>Contact</h2>
+            <p>Questions about privacy in Patty Pace? Write to:</p>
+            <p><a href="mailto:dawikk.apps@gmail.com">dawikk.apps@gmail.com</a></p>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="./">Patty Pace</a>
+                <a href="termsOfUse.html">Terms of Use</a>
+                <a href="../privacyPolicy.html" hreflang="pl">Polski</a>
+            </div>
+            <p class="footer-note">&copy; Dawikk &middot; Patty Pace</p>
+        </footer>
+    </div>
+</body>
+</html>
