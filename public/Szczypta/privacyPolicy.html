@@ -95,13 +95,13 @@
             <a class="back" href="./">&larr; Szczypta</a>
             <p class="app-name">Szczypta – domowa książka kucharska</p>
             <h1>Polityka prywatności</h1>
-            <p class="effective"><strong>Data wejścia w życie:</strong> 5 grudnia 2026</p>
+            <p class="effective"><strong>Data wejścia w życie:</strong> 8 grudnia 2026 &middot; poprzednia wersja: 5 grudnia 2026</p>
         </header>
 
         <div class="callout">
             <h3>Krótko</h3>
-            <p>Szczypta („Aplikacja”) jest tworzona przez <strong>Dawikk</strong> („my”, „Usługodawca”). Aplikacja <strong>nie zbiera żadnych danych</strong>: nie ma konta użytkownika, naszego serwera, reklam, zakupów, analityki ani zgłaszania błędów i <strong>nie łączy się z internetem</strong>. Przepisy, zdjęcia i ustawienia zostają w pamięci Twojego telefonu.</p>
-            <p>Dane opuszczają telefon tylko wtedy, gdy sam je udostępnisz: plik PDF albo kopię zapasową .zip – przez systemowe okno udostępniania, do miejsca, które wybierzesz.</p>
+            <p>Szczypta („Aplikacja”) jest tworzona przez <strong>Dawikk</strong> („my”, „Usługodawca”). Aplikacja <strong>nie zbiera żadnych danych</strong>: nie ma konta użytkownika, naszego serwera, reklam, zakupów, analityki ani zgłaszania błędów i <strong>nie łączy się z internetem</strong>. Przepisy, zdjęcia, lista zakupów, plan tygodnia i ustawienia zostają w pamięci Twojego telefonu.</p>
+            <p>Dane opuszczają telefon tylko wtedy, gdy sam je udostępnisz: plik PDF, kopię zapasową .zip albo listę zakupów jako tekst – przez systemowe okno udostępniania, do miejsca, które wybierzesz. Powiadomienia minutników są tworzone na telefonie, bez żadnego serwera.</p>
         </div>
 
         <h2>1. Dane zapisywane na urządzeniu</h2>
@@ -117,12 +117,15 @@
                     <tr><td>Przepisy</td><td>Tytuł, opis, składniki i ich grupy, kroki, minutniki, porcje, forma do pieczenia, czasy, notatki, źródło, kategoria, tagi i oznaczenie „ulubione” – to, co sam wpiszesz.</td></tr>
                     <tr><td>Zdjęcia potraw</td><td>Zdjęcia dodane z aparatu lub galerii, zmniejszone i zapisane jako kopia w katalogu Aplikacji (oryginał w galerii pozostaje nietknięty).</td></tr>
                     <tr><td>Kategorie</td><td>Lista kategorii i ich kolejność.</td></tr>
+                    <tr><td>Lista zakupów</td><td>Przepisy dodane do listy i ilość, na którą kupujesz, produkty z ilościami i działami sklepu, pozycje dopisane ręcznie, własne ilości i odhaczenia.</td></tr>
+                    <tr><td>Plan tygodnia</td><td>Dni, na które zaplanowano przepisy, ilości, opcjonalne etykiety posiłków (śniadanie, obiad, kolacja, deser), resztki na kolejny dzień, oznaczenie „ugotowane” i to, czy danie trafiło na listę zakupów.</td></tr>
+                    <tr><td>Gotowanie</td><td>Data ostatniego gotowania przepisu (sekcja „Ostatnio gotowane”), przepis i krok, przy którym przerwano gotowanie („Teraz gotujesz”), oraz aktualne minutniki – nazwa, czas i przepis, do którego należą.</td></tr>
                     <tr><td>Ustawienia</td><td>Wybrany motyw (systemowy, jasny, ciemny).</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p>Nie musisz podawać żadnych danych osobowych. Aplikacja nie odczytuje kontaktów, lokalizacji, identyfikatora reklamowego ani innych danych z telefonu. Przeliczenia porcji i form oraz zaznaczenia w trybie gotowania istnieją tylko w pamięci podczas używania Aplikacji.</p>
+        <p>Nie musisz podawać żadnych danych osobowych. Aplikacja nie odczytuje kontaktów, lokalizacji, identyfikatora reklamowego ani innych danych z telefonu. Przeliczenia porcji i form oraz odhaczone składniki w trybie gotowania istnieją tylko w pamięci podczas używania Aplikacji.</p>
 
         <h2>2. Uprawnienia i po co są</h2>
 
@@ -134,17 +137,20 @@
                 <tbody>
                     <tr><td>Aparat</td><td>Tylko do zrobienia zdjęcia potrawy do przepisu. Pytamy dopiero po wybraniu „Aparat” w edytorze; bez zgody możesz dodać zdjęcie z galerii albo w ogóle bez zdjęcia.</td></tr>
                     <tr><td>Zdjęcia (galeria)</td><td>Tylko do wybrania zdjęcia potrawy. Aplikacja widzi wyłącznie zdjęcie, które wskażesz.</td></tr>
+                    <tr><td>Powiadomienia</td><td>Tylko po to, żeby minutnik zadzwonił, gdy Aplikacja jest w tle albo ekran jest wygaszony. Pytamy dopiero przy uruchomieniu pierwszego minutnika; bez zgody minutnik dzwoni tylko przy otwartej Aplikacji. Powiadomienia są planowane lokalnie na telefonie – Aplikacja nie korzysta z powiadomień push i nie tworzy żadnego identyfikatora urządzenia.</td></tr>
+                    <tr><td>Wibracje</td><td>Sygnał końca minutnika.</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p>Mikrofon jest w Aplikacji zablokowany. Na Androidzie framework, w którym zbudowana jest Aplikacja, dodaje standardowe uprawnienie dostępu do internetu (<code>INTERNET</code>) – Aplikacja z niego nie korzysta i nie nawiązuje żadnych połączeń.</p>
+        <p>Mikrofon jest w Aplikacji zablokowany. Na Androidzie biblioteka powiadomień dodaje uprawnienie <code>RECEIVE_BOOT_COMPLETED</code>, dzięki któremu zaplanowany minutnik zadzwoni także po ponownym uruchomieniu telefonu. Framework, w którym zbudowana jest Aplikacja, dodaje też standardowe uprawnienie dostępu do internetu (<code>INTERNET</code>) – Aplikacja z niego nie korzysta i nie nawiązuje żadnych połączeń.</p>
 
         <h2>3. Kiedy dane opuszczają telefon</h2>
 
         <ul>
             <li><strong>Eksport do PDF i drukowanie.</strong> Plik PDF z wybranymi przepisami (opcjonalnie ze zdjęciami) powstaje na telefonie i trafia do systemowego okna udostępniania albo drukowania. To Ty decydujesz, dokąd trafi.</li>
-            <li><strong>Kopia zapasowa.</strong> <em>Ustawienia &rarr; Eksportuj kopię</em> tworzy na telefonie plik .zip ze wszystkimi przepisami, kategoriami i zdjęciami i przekazuje go do okna udostępniania. Plik nie jest szyfrowany – przechowuj go w miejscu, któremu ufasz. Import kopii odczytuje wyłącznie plik, który sam wskażesz.</li>
+            <li><strong>Lista zakupów.</strong> Przycisk <em>Udostępnij</em> na liście zakupów przekazuje do systemowego okna udostępniania zwykły tekst z pozycjami, które zostały do kupienia – np. do komunikatora albo notatek, które sam wybierzesz.</li>
+            <li><strong>Kopia zapasowa.</strong> <em>Ustawienia &rarr; Eksportuj kopię</em> tworzy na telefonie plik .zip ze wszystkimi przepisami, kategoriami, zdjęciami i planem tygodnia i przekazuje go do okna udostępniania. Lista zakupów i minutniki nie trafiają do kopii. Plik nie jest szyfrowany – przechowuj go w miejscu, któremu ufasz. Import kopii odczytuje wyłącznie plik, który sam wskażesz.</li>
         </ul>
 
         <p>Żaden z tych plików nie przechodzi przez nasz serwer.</p>
@@ -153,7 +159,7 @@
 
         <ul>
             <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Play</a> i <a href="https://www.apple.com/legal/privacy/" target="_blank" rel="noopener noreferrer">App Store</a> – dystrybucja i aktualizacje Aplikacji. Sklepy mogą zbierać raporty o awariach i statystyki zgodnie z ustawieniami Twojego urządzenia; my widzimy wyłącznie zagregowane, anonimowe statystyki w ich konsolach.</li>
-            <li><a href="https://expo.dev/privacy" target="_blank" rel="noopener noreferrer">Expo</a> – framework, w którym zbudowana jest Aplikacja. W wersji produkcyjnej nie używamy żadnej usługi Expo działającej przez internet.</li>
+            <li><a href="https://expo.dev/privacy" target="_blank" rel="noopener noreferrer">Expo</a> – framework, w którym zbudowana jest Aplikacja. W wersji produkcyjnej nie używamy żadnej usługi Expo działającej przez internet, w tym usługi powiadomień push (Expo Push). Powiadomienia minutników wyświetla system telefonu (Android lub iOS) na podstawie danych zaplanowanych lokalnie.</li>
         </ul>
 
         <p>Aplikacja nie zawiera reklam, płatności ani narzędzi analitycznych lub do zgłaszania błędów (np. Firebase, Sentry).</p>
@@ -163,6 +169,8 @@
         <ul>
             <li>Usunięcie przepisu w Aplikacji usuwa go z listy razem z jego zdjęciami.</li>
             <li><em>Ustawienia &rarr; Usuń nieużywane zdjęcia</em> usuwa pliki zdjęć, których nie używa żaden przepis.</li>
+            <li>Listę zakupów wyczyścisz w menu listy (<em>Wyczyść listę</em> albo <em>Usuń odhaczone</em>), danie z planu – w jego opcjach (<em>Usuń z planu</em>), a minutnik – przyciskiem &times; przy minutniku. Usunięcie minutnika odwołuje też jego zaplanowane powiadomienie.</li>
+            <li>Zgodę na powiadomienia wycofasz w ustawieniach systemu; Aplikacja działa dalej, a minutniki dzwonią tylko przy otwartej Aplikacji.</li>
             <li>Wszystkie dane usuniesz, odinstalowując Aplikację albo czyszcząc jej dane w ustawieniach systemu.</li>
             <li>Jeśli masz włączoną systemową kopię zapasową Androida lub iCloud, kopia danych Aplikacji może trafić na Twoje konto Google lub Apple – to mechanizm systemu, sterowany ustawieniami telefonu.</li>
         </ul>
@@ -185,7 +193,7 @@
 
         <h2>10. Zmiany polityki prywatności</h2>
 
-        <p>O zmianach informujemy, publikując nową wersję na tej stronie z nową datą wejścia w życie. Jeśli Aplikacja miałaby zacząć przesyłać dane w inny sposób niż opisany wyżej, opiszemy to tutaj, zanim taka wersja trafi do sklepu.</p>
+        <p>O zmianach informujemy, publikując nową wersję na tej stronie z nową datą wejścia w życie. Wersja z 8 grudnia 2026 opisuje listę zakupów, plan tygodnia, minutniki i ich powiadomienia oraz uprawnienie do powiadomień. Jeśli Aplikacja miałaby zacząć przesyłać dane w inny sposób niż opisany wyżej, opiszemy to tutaj, zanim taka wersja trafi do sklepu.</p>
 
         <div class="contact">
             <h2>Kontakt</h2>
