@@ -137,13 +137,14 @@
                 <tbody>
                     <tr><td>Aparat</td><td>Tylko do zrobienia zdjęcia potrawy do przepisu. Pytamy dopiero po wybraniu „Aparat” w edytorze; bez zgody możesz dodać zdjęcie z galerii albo w ogóle bez zdjęcia.</td></tr>
                     <tr><td>Zdjęcia (galeria)</td><td>Tylko do wybrania zdjęcia potrawy. Aplikacja widzi wyłącznie zdjęcie, które wskażesz.</td></tr>
+                    <tr><td>Pamięć urządzenia (tylko Android 12 i starsze)</td><td>Na starszych wersjach Androida systemowy wybór zdjęć i aparat wymagają uprawnień do odczytu i zapisu pamięci (<code>READ_EXTERNAL_STORAGE</code>, <code>WRITE_EXTERNAL_STORAGE</code>). Służą wyłącznie do dodania zdjęcia potrawy – Aplikacja odczytuje tylko zdjęcie, które wskażesz, a swoje pliki trzyma w prywatnym katalogu. Na Androidzie 13 i nowszym tych uprawnień nie ma.</td></tr>
                     <tr><td>Powiadomienia</td><td>Tylko po to, żeby minutnik zadzwonił, gdy Aplikacja jest w tle albo ekran jest wygaszony. Pytamy dopiero przy uruchomieniu pierwszego minutnika; bez zgody minutnik dzwoni tylko przy otwartej Aplikacji. Powiadomienia są planowane lokalnie na telefonie – Aplikacja nie korzysta z powiadomień push i nie tworzy żadnego identyfikatora urządzenia.</td></tr>
                     <tr><td>Wibracje</td><td>Sygnał końca minutnika.</td></tr>
                 </tbody>
             </table>
         </div>
 
-        <p>Mikrofon jest w Aplikacji zablokowany. Na Androidzie biblioteka powiadomień dodaje uprawnienie <code>RECEIVE_BOOT_COMPLETED</code>, dzięki któremu zaplanowany minutnik zadzwoni także po ponownym uruchomieniu telefonu. Framework, w którym zbudowana jest Aplikacja, dodaje też standardowe uprawnienie dostępu do internetu (<code>INTERNET</code>) – Aplikacja z niego nie korzysta i nie nawiązuje żadnych połączeń.</p>
+        <p>Mikrofon jest w Aplikacji zablokowany. Na Androidzie biblioteka powiadomień dodaje uprawnienie <code>RECEIVE_BOOT_COMPLETED</code>, dzięki któremu zaplanowany minutnik zadzwoni także po ponownym uruchomieniu telefonu. Framework i biblioteka wyświetlania zdjęć dodają też standardowe uprawnienia dostępu do internetu i stanu sieci (<code>INTERNET</code>, <code>ACCESS_NETWORK_STATE</code>) – Aplikacja z nich nie korzysta i nie nawiązuje żadnych połączeń. Uprawnienie do wyświetlania nad innymi aplikacjami (<code>SYSTEM_ALERT_WINDOW</code>) jest zablokowane.</p>
 
         <h2>3. Kiedy dane opuszczają telefon</h2>
 
