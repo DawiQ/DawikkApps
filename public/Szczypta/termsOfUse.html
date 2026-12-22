@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Regulamin – Szczypta</title>
+    <meta name="description" content="Regulamin aplikacji Szczypta – domowa książka kucharska.">
+    <meta name="theme-color" content="#2E6B4E">
+    <link rel="icon" href="../favicon.ico">
+    <link rel="apple-touch-icon" href="icon-512.png">
+    <style>
+        :root {
+            --bg: #f7f3ea;
+            --surface: #fffdf8;
+            --surface2: #f0e9dc;
+            --line: #e4dccd;
+            --line2: #d6cbb7;
+            --text: #2b2118;
+            --muted: #5e5246;
+            --accent: #2e6b4e;
+            --accent-soft: #cfe3d7;
+            --warm: #b4532a;
+            --grain: #e9a23b;
+            --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        }
+
+        @media (prefers-color-scheme: dark) {
+            :root {
+                --bg: #141716;
+                --surface: #1c201e;
+                --surface2: #242a27;
+                --line: #2e3532;
+                --line2: #3a433f;
+                --text: #eef0ec;
+                --muted: #b3bab5;
+                --accent: #7fc4a0;
+                --accent-soft: #24453a;
+                --warm: #f0a77f;
+            }
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: radial-gradient(900px 500px at 50% -10%, rgba(46, 107, 78, 0.16), transparent 70%), var(--bg);
+            color: var(--text);
+            line-height: 1.75;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .container { max-width: 800px; margin: 0 auto; padding: 0 20px 60px; }
+        header { padding: 40px 0 30px; border-bottom: 1px solid var(--line); margin-bottom: 34px; }
+        .back { display: inline-block; font-size: 0.88rem; color: var(--muted); text-decoration: none; margin-bottom: 22px; }
+        .back:hover { color: var(--accent); }
+        h1 { font-size: 2.3rem; font-weight: 800; letter-spacing: -0.8px; margin-bottom: 6px; }
+        .app-name { font-family: var(--mono); font-size: 0.85rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+        .effective { color: var(--muted); font-size: 0.9rem; margin-top: 12px; }
+        h2 { font-size: 1.35rem; font-weight: 700; letter-spacing: -0.3px; margin: 42px 0 12px; padding-left: 14px; border-left: 3px solid var(--accent); }
+        h3 { font-size: 1.05rem; font-weight: 700; margin: 24px 0 8px; color: var(--text); }
+        p { color: var(--muted); margin-bottom: 14px; }
+        strong { color: var(--text); font-weight: 600; }
+        a { color: var(--accent); text-decoration: none; }
+        a:hover { text-decoration: underline; }
+        ul, ol { margin: 0 0 18px 22px; color: var(--muted); }
+        li { margin-bottom: 9px; padding-left: 6px; }
+        .callout { background: var(--accent-soft); border: 1px solid var(--line2); border-radius: 14px; padding: 22px; margin: 26px 0; }
+        .callout p { color: var(--text); }
+        .callout p:last-child { margin-bottom: 0; }
+        .callout h3 { margin-top: 0; color: var(--accent); }
+        table { width: 100%; border-collapse: collapse; margin: 18px 0 22px; font-size: 0.94rem; }
+        th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+        th { color: var(--text); font-weight: 600; font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.06em; }
+        td { color: var(--muted); }
+        td:first-child { color: var(--text); font-weight: 500; width: 32%; }
+        .table-wrap { overflow-x: auto; }
+        code { font-family: var(--mono); font-size: 0.86em; color: var(--accent); background: var(--surface2); border: 1px solid var(--line); border-radius: 5px; padding: 1px 6px; word-break: break-word; }
+        .contact { background: var(--surface); border: 1px solid var(--line2); border-radius: 14px; padding: 26px; margin: 34px 0 0; text-align: center; }
+        .contact h2 { border: none; padding: 0; margin: 0 0 10px; }
+        .contact p:last-child { margin-bottom: 0; }
+        footer { border-top: 1px solid var(--line); margin-top: 44px; padding-top: 26px; text-align: center; }
+        .footer-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin-bottom: 14px; }
+        .footer-note { color: var(--muted); font-size: 0.85rem; }
+        @media (max-width: 640px) {
+            h1 { font-size: 1.8rem; }
+            h2 { font-size: 1.2rem; }
+            td:first-child { width: 38%; }
+        }
+
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <a class="back" href="./">&larr; Szczypta</a>
+            <p class="app-name">Szczypta – domowa książka kucharska</p>
+            <h1>Regulamin</h1>
+            <p class="effective"><strong>Data wejścia w życie:</strong> 5 grudnia 2026</p>
+        </header>
+
+        <div class="callout">
+            <p>Niniejszy Regulamin („Regulamin”) to umowa między Tobą a <strong>Dawikk</strong> („my”, „Usługodawca”) dotycząca korzystania z aplikacji mobilnej <strong>Szczypta – domowa książka kucharska</strong> („Aplikacja”). Instalując lub używając Aplikacji, akceptujesz Regulamin. Jeśli się z nim nie zgadzasz, nie korzystaj z Aplikacji.</p>
+        </div>
+
+        <h2>1. Licencja</h2>
+
+        <p>Aplikację można pobrać i używać <strong>bezpłatnie</strong>. Usługodawca udziela Ci <strong>ograniczonej, niewyłącznej, nieprzenoszalnej i odwoływalnej licencji</strong> na zainstalowanie i używanie Aplikacji na urządzeniach, które posiadasz lub którymi dysponujesz, na własny, niekomercyjny użytek.</p>
+
+        <p>Nazwa i logo Aplikacji, jej wygląd, ikony, teksty i kod pozostają własnością Usługodawcy. Aplikacja nie zawiera reklam ani płatnych funkcji.</p>
+
+        <h2>2. Twoje przepisy i zdjęcia</h2>
+
+        <ul>
+            <li>Przepisy, zdjęcia i inne treści, które dodajesz, należą do Ciebie. Nie nabywamy do nich żadnych praw i nie mamy do nich dostępu – zostają na Twoim urządzeniu.</li>
+            <li>Odpowiadasz za to, by treści dodawane do Aplikacji i udostępniane dalej (np. w PDF) nie naruszały praw innych osób, w tym praw autorskich do przepisów i zdjęć z książek lub stron internetowych.</li>
+        </ul>
+
+        <h2>3. Przeliczanie porcji i form</h2>
+
+        <p>Przeliczenia ilości składników (porcje, wielkość i kształt formy) są obliczeniami matematycznymi z zaokrągleniem do wygodnych miar kuchennych i mają charakter pomocniczy. Wynik może różnić się od dokładnej wartości (Aplikacja pokazuje wtedy wartość dokładną, np. „dokł. 4,5”). Przy przeliczaniu nie zmieniają się czasy i temperatury pieczenia – dostosuj je samodzielnie. Za wynik kulinarny, dobór składników, alergeny i bezpieczeństwo żywności odpowiadasz Ty.</p>
+
+        <h2>4. Kopia zapasowa i dane</h2>
+
+        <ul>
+            <li>Aplikacja nie wymaga konta i nie przechowuje Twoich danych na serwerze. Odinstalowanie Aplikacji lub wyczyszczenie jej danych usuwa przepisy i zdjęcia bezpowrotnie.</li>
+            <li>Regularnie twórz kopię zapasową (<em>Ustawienia &rarr; Eksportuj kopię</em>) i przechowuj ją poza telefonem.</li>
+            <li>Import w trybie „Zastąp wszystko” usuwa obecne dane Aplikacji i zastępuje je zawartością kopii. Tryb „Scal” dodaje nowe przepisy i aktualizuje te, których wersja w kopii jest nowsza.</li>
+            <li>Zasady dotyczące danych opisuje <a href="privacyPolicy.html">Polityka prywatności</a>.</li>
+        </ul>
+
+        <h2>5. Dozwolone korzystanie</h2>
+
+        <p>Zobowiązujesz się nie:</p>
+        <ul>
+            <li>modyfikować, dekompilować ani odtwarzać kodu źródłowego Aplikacji, z wyjątkiem przypadków dozwolonych przez bezwzględnie obowiązujące przepisy;</li>
+            <li>rozpowszechniać ani sprzedawać Aplikacji lub jej elementów jako własnych;</li>
+            <li>używać Aplikacji w sposób niezgodny z prawem.</li>
+        </ul>
+
+        <h2>6. Dostępność i aktualizacje</h2>
+
+        <p>Aplikacja działa bez internetu. Możemy wydawać aktualizacje, które zmieniają, dodają lub usuwają funkcje, a także zakończyć rozwój lub dystrybucję Aplikacji. Dane zapisane na Twoim urządzeniu pozostają pod Twoją kontrolą – kopię zapasową możesz wykonać w każdej chwili.</p>
+
+        <h2>7. Wyłączenie gwarancji</h2>
+
+        <p>Aplikacja jest dostarczana bezpłatnie, <strong>„tak jak jest”</strong> i „w miarę dostępności”. W zakresie dozwolonym przez prawo nie udzielamy gwarancji, że działa bez błędów lub na każdym urządzeniu. Nie ogranicza to Twoich ustawowych uprawnień jako konsumenta.</p>
+
+        <h2>8. Ograniczenie odpowiedzialności</h2>
+
+        <p>W najszerszym zakresie dozwolonym przez prawo Usługodawca nie ponosi odpowiedzialności za utratę danych zapisanych w Aplikacji (w tym wskutek odinstalowania, utraty lub awarii telefonu albo importu w trybie „Zastąp wszystko”) ani za skutki korzystania z przepisów i przeliczeń. Ograniczenia te nie dotyczą odpowiedzialności, której zgodnie z bezwzględnie obowiązującymi przepisami – w tym przepisami o ochronie konsumentów oraz za szkodę wyrządzoną umyślnie lub na osobie – wyłączyć nie można.</p>
+
+        <h2>9. Reklamacje</h2>
+
+        <p>Reklamacje dotyczące działania Aplikacji wyślij na <a href="mailto:dawikk.apps@gmail.com">dawikk.apps@gmail.com</a> – opisz problem i podaj model telefonu oraz wersję Aplikacji. Odpowiadamy w ciągu 14 dni.</p>
+
+        <h2>10. Zmiany Regulaminu</h2>
+
+        <p>Regulamin może zostać zaktualizowany. O zmianach informujemy przez publikację nowej wersji na tej stronie wraz z nową datą wejścia w życie. Dalsze korzystanie z Aplikacji po zmianie oznacza akceptację nowej wersji.</p>
+
+        <h2>11. Prawo właściwe</h2>
+
+        <p>Regulamin podlega prawu polskiemu. Jeśli jesteś konsumentem, zachowujesz ochronę wynikającą z bezwzględnie obowiązujących przepisów kraju swojego zwykłego pobytu. Jeżeli którekolwiek postanowienie Regulaminu okaże się nieważne, pozostałe zachowują moc. Przy pobraniu z App Store obowiązuje także <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" target="_blank" rel="noopener noreferrer">standardowa licencja Apple (EULA)</a>.</p>
+
+        <div class="contact">
+            <h2>Kontakt</h2>
+            <p>Pytania, uwagi, błąd w aplikacji? Napisz:</p>
+            <p><a href="mailto:dawikk.apps@gmail.com">dawikk.apps@gmail.com</a></p>
+        </div>
+
+        <footer>
+            <div class="footer-links">
+                <a href="./">Szczypta</a>
+                <a href="privacyPolicy.html">Polityka prywatności</a>
+            </div>
+            <p class="footer-note">&copy; Dawikk &middot; Szczypta – domowa książka kucharska</p>
+        </footer>
+    </div>
+</body>
+</html>
