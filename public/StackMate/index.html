@@ -3,21 +3,28 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>StackMate - Professional Sport Stacking Timer</title>
+    <title>Pyramo - Sport Stacking Timer</title>
+    <meta name="description" content="Pyramo (formerly StackMate) is a free sport stacking timer with two touch pads, statistics and training sessions.">
+    <meta name="theme-color" content="#0F172A">
+    <meta property="og:title" content="Pyramo - Sport Stacking Timer">
+    <meta property="og:description" content="A free sport stacking timer with two touch pads, statistics and training sessions.">
+    <meta property="og:image" content="https://dawikk-apps.vercel.app/Pyramo/icon-512.png">
+    <meta property="og:url" content="https://dawikk-apps.vercel.app/StackMate/">
+    <link rel="icon" href="/Pyramo/icon-512.png">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
         :root {
-            --primary: #00d4aa;
-            --primary-dark: #00b894;
+            --primary: #10b981;
+            --primary-dark: #059669;
             --accent: #ff6b35;
             --blue: #4dabf7;
             --purple: #da77f2;
             --dark: #0c0c14;
             --darker: #060609;
             --card: rgba(20, 20, 35, 0.9);
-            --border: rgba(0, 212, 170, 0.2);
+            --border: rgba(16, 185, 129, 0.2);
             --text: #ffffff;
             --text-muted: rgba(255, 255, 255, 0.6);
         }
@@ -43,8 +50,8 @@
             width: 100%;
             height: 100%;
             background-image: 
-                linear-gradient(rgba(0, 212, 170, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(0, 212, 170, 0.03) 1px, transparent 1px);
+                linear-gradient(rgba(16, 185, 129, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(16, 185, 129, 0.03) 1px, transparent 1px);
             background-size: 40px 40px;
             pointer-events: none;
             z-index: 0;
@@ -141,11 +148,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.3);
-        }
-
-        .cups-icon {
-            font-size: 2.5rem;
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.3);
         }
 
         h1 {
@@ -194,14 +197,14 @@
             border-radius: 14px;
             cursor: pointer;
             text-decoration: none;
-            box-shadow: 0 10px 30px rgba(0, 212, 170, 0.3);
+            box-shadow: 0 10px 30px rgba(16, 185, 129, 0.3);
             transition: all 0.3s ease;
             animation: fadeIn 0.8s ease-out 0.4s both;
         }
 
         .cta-button:hover {
             transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(0, 212, 170, 0.4);
+            box-shadow: 0 15px 40px rgba(16, 185, 129, 0.4);
         }
 
         .cta-button svg {
@@ -224,7 +227,7 @@
             font-size: 3.5rem;
             font-weight: 700;
             color: var(--primary);
-            text-shadow: 0 0 30px rgba(0, 212, 170, 0.5);
+            text-shadow: 0 0 30px rgba(16, 185, 129, 0.5);
             letter-spacing: 2px;
         }
 
@@ -271,7 +274,7 @@
         }
 
         .card:hover {
-            border-color: rgba(0, 212, 170, 0.4);
+            border-color: rgba(16, 185, 129, 0.4);
         }
 
         .feature-item {
@@ -310,7 +313,7 @@
         }
 
         .mode-chip {
-            background: rgba(0, 212, 170, 0.1);
+            background: rgba(16, 185, 129, 0.1);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 15px 10px;
@@ -323,7 +326,7 @@
         }
 
         .mode-chip:hover {
-            background: rgba(0, 212, 170, 0.2);
+            background: rgba(16, 185, 129, 0.2);
             transform: translateY(-2px);
         }
 
@@ -395,7 +398,7 @@
         }
 
         .world-record-box {
-            background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(77, 171, 247, 0.1));
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.15), rgba(77, 171, 247, 0.1));
             border: 2px solid var(--primary);
             border-radius: 18px;
             padding: 25px;
@@ -456,17 +459,28 @@
             margin-bottom: 20px;
         }
 
-        .wssa-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 8px;
-            padding: 10px 20px;
-            background: rgba(0, 212, 170, 0.1);
-            border: 1px solid var(--border);
-            border-radius: 30px;
-            font-size: 0.85rem;
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 4px 20px;
+        }
+
+        .footer-links a {
             color: var(--primary);
-            margin-top: 25px;
+            font-size: 0.9rem;
+            padding: 10px 0;
+        }
+
+        .disclaimer {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            line-height: 1.6;
+            margin-top: 16px;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            * { animation: none !important; }
         }
 
         @media (max-width: 400px) {
@@ -497,21 +511,19 @@
         <header>
             <div class="logo-container">
                 <div class="timer-ring"></div>
-                <div class="logo-inner">
-                    <span class="cups-icon">🥤</span>
-                </div>
+                <img class="logo-inner" src="/Pyramo/icon-512.png" alt="" width="85" height="85">
             </div>
-            <h1>StackMate</h1>
-            <p class="tagline">Professional Sport Stacking Timer</p>
+            <h1>Pyramo</h1>
+            <p class="tagline">Sport stacking timer, formerly StackMate</p>
         </header>
 
         <div class="hero-text">
-            <p>Train like a champion with StackMate – the ultimate sport stacking timer designed for competitive athletes and enthusiasts alike!</p>
+            <p>Sport stacking is building and collapsing pyramids of cups against the clock. Pyramo times every attempt and shows your progress.</p>
         </div>
 
         <div class="timer-display">
-            <div class="timer-value">00:03.247</div>
-            <div class="timer-label">Millisecond Precision</div>
+            <div class="timer-value">3.247</div>
+            <div class="timer-label">Your time, to the millisecond</div>
         </div>
 
         <a href="https://play.google.com/store/apps/details?id=com.dawikk.stackmate" class="cta-button">
@@ -520,29 +532,29 @@
         </a>
 
         <section>
-            <h2 class="section-title green"><span class="icon">🏆</span> Professional Timing</h2>
+            <h2 class="section-title green"><span class="icon">🏆</span> The Timer</h2>
             <div class="card">
                 <div class="feature-item">
                     <span class="feature-bullet">•</span>
-                    <span class="feature-text">Touch-pad interface mimicking real competition equipment</span>
+                    <span class="feature-text">Two touch pads: hold both, release to start, touch both to stop</span>
                 </div>
                 <div class="feature-item">
                     <span class="feature-bullet">•</span>
-                    <span class="feature-text">Millisecond precision timing for accurate results</span>
+                    <span class="feature-text">Focus mode hides everything but the pads while you stack</span>
                 </div>
                 <div class="feature-item">
                     <span class="feature-bullet">•</span>
-                    <span class="feature-text">Customizable hold delay (100-1000ms)</span>
+                    <span class="feature-text">Hold delay from 100 to 1000 ms</span>
                 </div>
                 <div class="feature-item">
                     <span class="feature-bullet">•</span>
-                    <span class="feature-text">Inspection mode: 8s, 15s, 30s, 60s, unlimited</span>
+                    <span class="feature-text">Optional inspection countdown: 8, 15, 30 or 60 s</span>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2 class="section-title blue"><span class="icon">⚡</span> Official WSSA Modes</h2>
+            <h2 class="section-title blue"><span class="icon">⚡</span> Five Modes</h2>
             <div class="modes-grid">
                 <div class="mode-chip">3-3-3</div>
                 <div class="mode-chip">3-6-3</div>
@@ -558,7 +570,7 @@
                 <div class="stat-item">Personal Best</div>
                 <div class="stat-item">Ao5 / Ao12</div>
                 <div class="stat-item">Ao50 / Ao100</div>
-                <div class="stat-item">Std Deviation</div>
+                <div class="stat-item">Consistency</div>
                 <div class="stat-item">DNF Tracking</div>
                 <div class="stat-item">Progress Charts</div>
             </div>
@@ -567,7 +579,7 @@
         <div class="world-record-box">
             <span class="icon">🌍</span>
             <h3>World Record Comparison</h3>
-            <p>Compare your times directly against official world records! See exactly how close you are to becoming a world-class stacker.</p>
+            <p>See how far your best 3-3-3, 3-6-3 and Cycle are from the world records listed by Guinness World Records.</p>
         </div>
 
         <section>
@@ -579,48 +591,48 @@
                 </div>
                 <div class="feature-item">
                     <span class="feature-bullet">•</span>
-                    <span class="feature-text">Track practice time per session</span>
+                    <span class="feature-text">See stacking time and the best result of each session</span>
                 </div>
                 <div class="feature-item">
                     <span class="feature-bullet">•</span>
-                    <span class="feature-text">Archive completed training blocks</span>
+                    <span class="feature-text">Rename and archive old sessions</span>
                 </div>
                 <div class="feature-item">
                     <span class="feature-bullet">•</span>
-                    <span class="feature-text">Session-specific statistics</span>
+                    <span class="feature-text">Save a backup file and load it on another phone</span>
                 </div>
             </div>
         </section>
 
         <section>
-            <h2 class="section-title orange"><span class="icon">✓</span> Why StackMate?</h2>
+            <h2 class="section-title orange"><span class="icon">✓</span> Why Pyramo?</h2>
             <div class="why-grid">
                 <div class="why-item">
                     <span class="check">✓</span>
                     <div class="content">
                         <h4>Train Anywhere</h4>
-                        <p>No expensive equipment needed. Your phone becomes a professional timer.</p>
+                        <p>No timing mat needed. Your phone is the timer.</p>
                     </div>
                 </div>
                 <div class="why-item">
                     <span class="check">✓</span>
                     <div class="content">
                         <h4>Track Progress</h4>
-                        <p>Detailed analytics help you identify patterns and improve faster.</p>
+                        <p>Records, averages and a chart show whether you are getting faster.</p>
                     </div>
                 </div>
                 <div class="why-item">
                     <span class="check">✓</span>
                     <div class="content">
-                        <h4>Competition Ready</h4>
-                        <p>Practice with WSSA-compliant timing and modes.</p>
+                        <h4>Practise the Events</h4>
+                        <p>Built to WSSA rules, with the 3-3-3, 3-6-3 and Cycle stacks used in competition.</p>
                     </div>
                 </div>
                 <div class="why-item">
                     <span class="check">✓</span>
                     <div class="content">
-                        <h4>Offline First</h4>
-                        <p>All your data is stored locally. Train without internet.</p>
+                        <h4>Works Offline</h4>
+                        <p>Your times stay on your phone. There is no account.</p>
                     </div>
                 </div>
             </div>
@@ -640,14 +652,17 @@
         <footer>
             <span class="footer-emoji">🏆</span>
             <h2 class="footer-title">Start Stacking Faster</h2>
-            <p class="footer-sub">Beat your personal best with precision timing</p>
+            <p class="footer-sub">Free, funded by ads</p>
             <a href="https://play.google.com/store/apps/details?id=com.dawikk.stackmate" class="cta-button">
                 <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
-                Download StackMate
+                Download Pyramo
             </a>
-            <div class="wssa-badge">
-                <span>🥇</span> WSSA Compliant Modes
-            </div>
+            <nav class="footer-links">
+                <a href="/Pyramo/privacyPolicy.html">Privacy policy</a>
+                <a href="/Pyramo/pl/privacyPolicy.html" lang="pl" hreflang="pl">Polityka prywatności</a>
+                <a href="/StackMate/deleteAccount.html">Deleting your data</a>
+            </nav>
+            <p class="disclaimer">Pyramo is an independent app and is not affiliated with or endorsed by the World Sport Stacking Association (WSSA).</p>
         </footer>
     </div>
 </body>
